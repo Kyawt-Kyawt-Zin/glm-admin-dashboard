@@ -6,7 +6,7 @@ const stockLabel = (variant) => {
     return `Preorder · ${variant.preorder_lead_days} days`;
   }
 
-  return `${variant.stock_quantity} in stock`;
+  return Number(variant.stock_quantity) === 0 ? "Out of stock" : `${variant.stock_quantity} in stock`;
 };
 const PAGE_LIMIT = 5;
 
@@ -66,11 +66,13 @@ export default function InventoryPage({ token }) {
 
         const filterOptions =
           filter === "in_stock"
-            ? { fulfillmentType: "in_stock" }
+            ? { availableStock: true }
             : filter === "preorder"
               ? { fulfillmentType: "preorder" }
               : filter === "low_stock"
                 ? { lowStock: true }
+                : filter === "out_of_stock"
+                  ? { outOfStock: true }
                 : {};
 
         const data = await getProductVariants(token, {
@@ -137,6 +139,7 @@ export default function InventoryPage({ token }) {
           ["in_stock", "In stock"],
           ["preorder", "Preorder"],
           ["low_stock", "Low stock"],
+          ["out_of_stock", "Out of stock"],
         ].map(([value, label]) => (
           <button
             className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
@@ -217,9 +220,10 @@ export default function InventoryPage({ token }) {
 
             <tbody>
               {variants.map((variant) => {
+                const isOutOfStock = variant.fulfillment_type === "in_stock" && Number(variant.stock_quantity) === 0;
                 const isLowStock =
                   variant.fulfillment_type === "in_stock" &&
-                  Number(variant.stock_quantity) <= 3;
+                  Number(variant.stock_quantity) > 0 && Number(variant.stock_quantity) <= 3;
 
                 return (
                   <tr
@@ -245,8 +249,10 @@ export default function InventoryPage({ token }) {
                     <td className="px-3 py-4">
                       <span
                         className={
-                          isLowStock
-                            ? "font-bold text-amber-700"
+                          isOutOfStock
+                            ? "font-bold text-red-700"
+                            : isLowStock
+                              ? "font-bold text-amber-700"
                             : "font-semibold text-slate-700"
                         }
                       >

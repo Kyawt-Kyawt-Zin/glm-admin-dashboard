@@ -1,3 +1,4 @@
+import { useConfirm } from "./ConfirmDialog.jsx";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -28,6 +29,7 @@ const formatJoinedDate = (dateValue) => {
 };
 
 export default function CustomersPage({ token }) {
+  const confirm = useConfirm();
   const [customers, setCustomers] = useState([]);
   const [pagination, setPagination] = useState({
     page: 1,
@@ -107,7 +109,7 @@ export default function CustomersPage({ token }) {
     const nextIsActive = !Boolean(customer.is_active);
     const actionLabel = nextIsActive ? "activate" : "deactivate";
 
-    const confirmed = window.confirm(
+    const confirmed = await confirm(
       `Do you want to ${actionLabel} ${customer.full_name}'s account?`,
     );
 

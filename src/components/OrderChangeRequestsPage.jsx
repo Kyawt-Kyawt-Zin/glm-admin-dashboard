@@ -45,6 +45,7 @@ export default function OrderChangeRequestsPage({
 
   const [requests, setRequests] = useState([]);
   const [activeTab, setActiveTab] = useState("pending");
+  const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -80,17 +81,10 @@ export default function OrderChangeRequestsPage({
   }, [requests]);
 
   const visibleRequests = useMemo(() => {
-    if (activeTab === "pending") {
-      return pendingRequests;
-    }
-
-    if (activeTab === "completed") {
-      return completedRequests;
-    }
-
-    return requests;
-  }, [activeTab, completedRequests, pendingRequests, requests]);
-
+    const source = activeTab === "pending" ? pendingRequests : activeTab === "completed" ? completedRequests : requests;
+    const term = search.trim().toLowerCase();
+    return term ? source.filter((request) => [request.order_number, request.customer_name, request.customer_email].some((value) => String(value || "").toLowerCase().includes(term))) : source;
+  }, [activeTab, completedRequests, pendingRequests, requests, search]);
   const tabs = [
     {
       id: "pending",
@@ -112,6 +106,7 @@ export default function OrderChangeRequestsPage({
   return (
     <section className="mx-auto w-full max-w-7xl">
       <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <label className="mb-5 block text-sm font-semibold text-slate-700" htmlFor="request-search">Search requests<input id="request-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by customer name, email or order ID" className="mt-2 block w-full rounded-xl border border-stone-300 px-4 py-3 font-normal" /></label>
         <div className="flex flex-col gap-5 border-b border-stone-200 pb-6 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-orange-700">

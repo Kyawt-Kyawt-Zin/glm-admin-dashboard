@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { getDashboardOverview } from "../services/api.js";
 
 const overviewCards = [
@@ -11,7 +12,7 @@ const overviewCards = [
     getValue: (overview) => overview.orders.active,
   },
   {
-    label: "Pending deposits",
+    label: "Receipts to review",
     getValue: (overview) => overview.payments.pending_deposits,
   },
   {
@@ -48,6 +49,8 @@ function DashboardOverview({ token }) {
   }
 
   return (
+    <>
+    {overview?.payments?.overdue_bank_orders > 0 && <Link to="/orders" className="mb-5 block rounded-2xl border border-amber-300 bg-amber-50 p-4 font-semibold text-amber-900">{overview.payments.overdue_bank_orders} order{overview.payments.overdue_bank_orders === 1 ? "" : "s"} with overdue bank payment. Contact the customer to discuss.</Link>}
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
       {overviewCards.map((card) => (
         <article
@@ -61,6 +64,7 @@ function DashboardOverview({ token }) {
         </article>
       ))}
     </div>
+    </>
   );
 }
 

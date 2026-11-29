@@ -151,6 +151,8 @@ export const getProductVariants = async (
     limit = 5,
     fulfillmentType = "",
     lowStock = false,
+    outOfStock = false,
+    availableStock = false,
     search = "",
   } = {},
 ) => {
@@ -167,6 +169,8 @@ export const getProductVariants = async (
     query.set("lowStock", "true");
   }
 
+  if (outOfStock) query.set("outOfStock", "true");
+  if (availableStock) query.set("availableStock", "true");
   if (search.trim()) {
     query.set("search", search.trim());
   }

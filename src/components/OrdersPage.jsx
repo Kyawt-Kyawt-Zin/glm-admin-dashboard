@@ -13,7 +13,7 @@ const formatCurrency = (amount) => {
 };
 
 const formatText = (value) => {
-  if (value === "deposit_submitted") return "receipt submitted · awaiting confirmation";
+  if (["deposit_submitted", "payment_submitted"].includes(value)) return "receipt submitted · awaiting confirmation";
   return value ? value.replaceAll("_", " ") : "—";
 };
 
@@ -51,6 +51,7 @@ function OrdersPage({ token, currentUser }) {
   const [isDetailsLoading, setIsDetailsLoading] = useState(false);
   const [orderGroup, setOrderGroup] = useState("all");
   const [paymentFilter, setPaymentFilter] = useState("all");
+  const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -80,9 +81,11 @@ function OrdersPage({ token, currentUser }) {
       const matchesPayment =
         paymentFilter === "all" || order.payment_status === paymentFilter;
 
-      return matchesGroup && matchesPayment;
+      const term = search.trim().toLowerCase();
+      const matchesSearch = !term || [order.order_number, order.customer_name, order.customer_email].some((value) => String(value || "").toLowerCase().includes(term));
+      return matchesGroup && matchesPayment && matchesSearch;
     });
-  }, [orders, orderGroup, paymentFilter]);
+  }, [orders, orderGroup, paymentFilter, search]);
 
   const orderGroupCounts = {
     all: orders.length,
@@ -167,6 +170,10 @@ function OrdersPage({ token, currentUser }) {
           ))}
         </div>
 
+        <label className="block text-sm font-semibold text-slate-700" htmlFor="order-search">Search orders
+          <input id="order-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by customer name, email or order ID" className="mt-2 w-full rounded-xl border border-stone-300 px-4 py-3 font-normal outline-none focus:border-emerald-700" />
+        </label>
+        <p className="text-sm text-slate-500">Orders with pending cancellation requests are available under Requests until reviewed.</p>
         {orderGroup === "cancelled" && (
           <label className="flex flex-col gap-2 text-sm font-semibold text-slate-700 sm:flex-row sm:items-center">
             Refund/payment result
@@ -195,7 +202,7 @@ function OrdersPage({ token, currentUser }) {
 
       {!errorMessage && filteredOrders.length === 0 && (
         <p className="rounded-lg bg-stone-50 p-4 text-sm text-slate-600">
-          No orders have been created yet.
+          No orders match the selected filters or search.
         </p>
       )}
 
@@ -216,7 +223,7 @@ function OrdersPage({ token, currentUser }) {
                 <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
                   <div><dt className="text-xs font-semibold uppercase text-slate-500">Customer</dt><dd className="mt-1 break-words font-medium">{order.customer_name}</dd></div>
                   <div><dt className="text-xs font-semibold uppercase text-slate-500">Fulfillment</dt><dd className="mt-1 capitalize">{formatText(order.fulfillment_type)} · {formatText(order.delivery_method)}</dd></div>
-                  <div><dt className="text-xs font-semibold uppercase text-slate-500">Payment</dt><dd className="mt-1 capitalize">{formatText(order.payment_status)}</dd></div>
+                  <div><dt className="text-xs font-semibold uppercase text-slate-500">Payment</dt><dd className="mt-1 capitalize">{formatText(order.payment_status)}{order.bank_payment_overdue && <span className="ml-2 font-bold text-rose-700">Payment overdue</span>}</dd></div>
                   <div><dt className="text-xs font-semibold uppercase text-slate-500">Total</dt><dd className="mt-1 font-semibold">{formatCurrency(order.total_amount)}</dd></div>
                 </dl>
                 <button className="mt-4 inline-flex items-center gap-2 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-50" onClick={() => navigate(`/orders/${order.id}`)} type="button">
@@ -280,6 +287,7 @@ function OrdersPage({ token, currentUser }) {
 
                   <td className="px-3 py-4 capitalize">
                     {formatText(order.payment_status)}
+                    {order.bank_payment_overdue && <p className="mt-1 text-xs font-bold text-rose-700">Payment overdue</p>}
                   </td>
 
                   <td className="px-3 py-4 font-semibold">

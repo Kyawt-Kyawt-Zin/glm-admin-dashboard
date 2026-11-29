@@ -1,3 +1,4 @@
+import { useConfirm } from "./ConfirmDialog.jsx";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -36,7 +37,7 @@ const formatDateTime = (dateValue) => {
 };
 
 const formatText = (value) => {
-  if (value === "deposit_submitted") return "receipt submitted · awaiting confirmation";
+  if (["deposit_submitted", "payment_submitted"].includes(value)) return "receipt submitted · awaiting confirmation";
   return value ? value.replaceAll("_", " ") : "—";
 };
 
@@ -53,6 +54,7 @@ const paymentStatusStyle = (status) => {
 };
 
 function PaymentDetailsPage({ token, onPaymentTasksChanged }) {
+  const confirm = useConfirm();
   const { paymentId } = useParams();
   const navigate = useNavigate();
 
@@ -140,8 +142,8 @@ function PaymentDetailsPage({ token, onPaymentTasksChanged }) {
       return;
     }
 
-    const confirmed = window.confirm(
-      "Confirm this preorder deposit only after checking the business bank account.",
+    const confirmed = await confirm(
+      "Confirm this bank transfer only after checking the business bank account.",
     );
 
     if (!confirmed) {
@@ -166,10 +168,10 @@ function PaymentDetailsPage({ token, onPaymentTasksChanged }) {
       onPaymentTasksChanged?.();
 
       setSuccessMessage(
-        `Deposit for order ${payment.order_number} was confirmed successfully.`,
+        `Payment for order ${payment.order_number} was confirmed successfully.`,
       );
     } catch (error) {
-      setFormErrorMessage(error.message || "Unable to confirm the deposit.");
+      setFormErrorMessage(error.message || "Unable to confirm the payment.");
     } finally {
       setIsConfirming(false);
     }
@@ -371,27 +373,26 @@ function PaymentDetailsPage({ token, onPaymentTasksChanged }) {
             )}
 
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              Check the screenshot, deposit amount, and transaction reference
+              Check the screenshot, payment amount, and transaction reference
               against the business bank account before confirming.
             </p>
           </div>
         ) : (
           <p className="mt-4 text-sm leading-6 text-slate-600">
             The customer has not submitted a payment screenshot yet. Staff
-            cannot confirm this deposit until proof is available.
+            cannot confirm this payment until proof is available.
           </p>
         )}
       </section>
 
-      {payment.payment_type === "deposit" &&
-        payment.fulfillment_type === "preorder" &&
+      {payment.payment_method === "bank_transfer" &&
         payment.payment_record_status === "submitted" && (
           <form
             className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 md:p-6"
             onSubmit={handleConfirmDeposit}
           >
             <p className="text-sm font-semibold text-emerald-800">
-              CONFIRM PREORDER DEPOSIT
+              CONFIRM BANK TRANSFER
             </p>
 
             <h4 className="mt-1 text-xl font-bold text-emerald-950">
@@ -463,7 +464,7 @@ function PaymentDetailsPage({ token, onPaymentTasksChanged }) {
               type="submit"
             >
               <CheckCircle2 size={18} />
-              {isConfirming ? "Confirming..." : "Confirm deposit"}
+              {isConfirming ? "Confirming..." : "Confirm payment"}
             </button>
           </form>
         )}

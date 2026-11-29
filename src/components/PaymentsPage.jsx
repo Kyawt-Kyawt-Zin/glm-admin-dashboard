@@ -112,7 +112,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
       );
     } catch (error) {
       setFormErrorMessage(
-        error.message || "Unable to record the deposit refund.",
+        error.message || "Unable to record the refund.",
       );
     } finally {
       setIsRefunding(false);
@@ -130,7 +130,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
           <h3 className="mt-1 text-2xl font-bold text-emerald-950">Payments</h3>
 
           <p className="mt-2 text-sm text-slate-600">
-            Confirm preorder deposits and record approved customer refunds.
+            Confirm bank transfers and record approved customer refunds.
           </p>
         </div>
 
@@ -167,10 +167,10 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
             </span>
           </div>
 
-          <p className="mt-4 font-bold text-emerald-950">Pending deposits</p>
+          <p className="mt-4 font-bold text-emerald-950">Receipts to review</p>
 
           <p className="mt-1 text-sm leading-6 text-slate-600">
-            Preorder bank transfers waiting for staff confirmation.
+            Bank transfers waiting for staff confirmation.
           </p>
         </button>
 
@@ -196,7 +196,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
           <p className="mt-4 font-bold text-emerald-950">Refund pending</p>
 
           <p className="mt-1 text-sm leading-6 text-slate-600">
-            Approved cancelled preorders waiting for a refund record.
+            Approved cancellations waiting for a refund record.
           </p>
         </button>
       </div>
@@ -223,13 +223,13 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
         <div className="mt-6 rounded-xl bg-stone-50 p-6 text-center">
           <p className="font-semibold text-emerald-950">
             {activeQueue === "deposits"
-              ? "No pending preorder deposits"
+              ? "No receipts waiting for review"
               : "No refunds waiting to be recorded"}
           </p>
 
           <p className="mt-2 text-sm text-slate-600">
             {activeQueue === "deposits"
-              ? "New preorder bank transfers will appear here for verification."
+              ? "New bank-transfer receipts will appear here for verification."
               : "Approved refundable cancellations will appear here."}
           </p>
         </div>
@@ -324,7 +324,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-sky-800">
-                RECORD PREORDER DEPOSIT REFUND
+                RECORD PAYMENT REFUND
               </p>
 
               <h4 className="mt-1 text-lg font-bold text-emerald-950">
@@ -337,7 +337,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
               </p>
 
               <p className="mt-2 text-sm text-slate-600">
-                Original deposit reference:{" "}
+                Original payment reference:{" "}
                 <span className="font-semibold text-slate-700">
                   {selectedRefund.transaction_reference || "—"}
                 </span>

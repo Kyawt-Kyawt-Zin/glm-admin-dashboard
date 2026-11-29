@@ -1,3 +1,4 @@
+import { useConfirm } from "./ConfirmDialog.jsx";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -26,6 +27,7 @@ import SelectChevron from "./SelectChevron.jsx";
 const genderOptions = ["men", "women", "unisex"];
 
 export default function ProductEditPage({ token }) {
+  const confirm = useConfirm();
   const { productId } = useParams();
   const navigate = useNavigate();
 
@@ -234,7 +236,7 @@ export default function ProductEditPage({ token }) {
     const nextIsActive = !Boolean(variant.is_active);
     const actionLabel = nextIsActive ? "activate" : "deactivate";
 
-    const shouldContinue = window.confirm(
+    const shouldContinue = await confirm(
       `Do you want to ${actionLabel} ${variant.color} · ${variant.size}?`,
     );
 

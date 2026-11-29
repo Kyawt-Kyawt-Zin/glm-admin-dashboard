@@ -1,3 +1,4 @@
+import { useConfirm } from "./ConfirmDialog.jsx";
 import { useCallback, useEffect, useState } from "react";
 import { Power, Pencil, Landmark, Plus, Settings2 } from "lucide-react";
 import {
@@ -20,6 +21,7 @@ const emptyBankAccountForm = {
 };
 
 export default function SettingsPage({ token }) {
+  const confirm = useConfirm();
   const [accounts, setAccounts] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -134,7 +136,7 @@ export default function SettingsPage({ token }) {
     const nextIsActive = !Boolean(account.is_active);
     const actionLabel = nextIsActive ? "activate" : "deactivate";
 
-    const confirmed = window.confirm(
+    const confirmed = await confirm(
       `Do you want to ${actionLabel} ${account.label}?`,
     );
 

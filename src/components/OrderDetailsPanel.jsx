@@ -121,10 +121,11 @@ function OrderDetailsPanel({
   const [correctionReason, setCorrectionReason] = useState("");
   const [correctionError, setCorrectionError] = useState("");
   const [isCorrecting, setIsCorrecting] = useState(false);
-  const nextStatus = getNextStatus(order);
+  const cancellationPending = Boolean(Number(order.cancellation_pending));
+  const nextStatus = cancellationPending ? null : getNextStatus(order);
   const correctionOptions = getCorrectionOptions(order);
   const canCorrectOrder =
-    currentUser?.role === "admin" && correctionOptions.length > 0;
+    !cancellationPending && currentUser?.role === "admin" && correctionOptions.length > 0;
   const isPreorderWaitingForDeposit =
     order.fulfillment_type === "preorder" &&
     order.status === "pending" &&
@@ -209,6 +210,7 @@ function OrderDetailsPanel({
         </button>
       </div>
 
+      {cancellationPending && <p role="status" className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">Status updates are paused while a cancellation request is pending. Review it under Requests.</p>}
       {statusError && (
         <p className="mt-5 rounded-lg bg-red-50 p-4 text-sm text-red-700">
           Unable to update order status: {statusError}
@@ -472,6 +474,20 @@ function OrderDetailsPanel({
         </div>
       </div>
 
+      <section aria-label="Order price breakdown" className="mt-4 rounded-xl bg-white p-4 text-sm">
+        <dl className="ml-auto max-w-sm space-y-2">
+          <div className="flex justify-between gap-4"><dt>Items subtotal</dt><dd className="font-semibold">{formatCurrency(order.subtotal)}</dd></div>
+          <div className="flex justify-between gap-4"><dt>Delivery fee</dt><dd className="font-semibold">{formatCurrency(order.delivery_fee)}</dd></div>
+          <div className="flex justify-between gap-4 border-t border-stone-200 pt-2 text-base font-bold"><dt>Grand total</dt><dd>{formatCurrency(order.total_amount)}</dd></div>
+          {payments.filter((payment) => payment.payment_type === "deposit").map((payment) => (
+            <div className="flex justify-between gap-4" key={payment.id}><dt>Deposit ({formatText(payment.status)})</dt><dd>− {formatCurrency(payment.amount)}</dd></div>
+          ))}
+          {payments.filter((payment) => payment.payment_type === "remaining_balance").map((payment) => (
+            <div className="flex justify-between gap-4 font-semibold" key={payment.id}><dt>Balance after deposit ({formatText(payment.status)})</dt><dd>{formatCurrency(payment.amount)}</dd></div>
+          ))}
+        </dl>
+        {payments.some((payment) => payment.payment_type === "deposit" && payment.status !== "confirmed") && <p className="mt-3 text-right text-xs text-slate-500">The balance shown assumes the deposit is confirmed.</p>}
+      </section>
       {order.fulfillment_type === "preorder" && (
         <section className="mt-6">
           <h4 className="font-semibold text-emerald-950">Preorder items received</h4>
