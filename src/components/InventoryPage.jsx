@@ -223,7 +223,7 @@ export default function InventoryPage({ token }) {
                 const isOutOfStock = variant.fulfillment_type === "in_stock" && Number(variant.stock_quantity) === 0;
                 const isLowStock =
                   variant.fulfillment_type === "in_stock" &&
-                  Number(variant.stock_quantity) > 0 && Number(variant.stock_quantity) <= 3;
+                  Number(variant.stock_quantity) > 0 && Number(variant.stock_quantity) <= 2;
 
                 return (
                   <tr

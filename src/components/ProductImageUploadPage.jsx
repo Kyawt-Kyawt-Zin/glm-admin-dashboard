@@ -139,7 +139,7 @@ export default function ProductImageUploadPage({ token }) {
 
       await uploadImage(token, Number(form.productId), imageData);
 
-      navigate("/products");
+      navigate(`/products/${form.productId}`);
     } catch (error) {
       setErrorMessage(error.message || "Unable to upload product image.");
     } finally {
@@ -341,7 +341,7 @@ export default function ProductImageUploadPage({ token }) {
         <div className="flex flex-wrap justify-end gap-3 border-t border-stone-200 pt-6">
           <button
             className="rounded-xl border border-stone-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-stone-100"
-            onClick={() => navigate("/products")}
+            onClick={() => navigate(/^[1-9]\d*$/.test(form.productId) ? `/products/${form.productId}` : "/products")}
             type="button"
           >
             Cancel
