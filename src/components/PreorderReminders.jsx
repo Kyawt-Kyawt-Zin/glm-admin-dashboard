@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getConfirmedPreorderItems, getReceivedPreorderItems } from "../services/api.js";
@@ -26,6 +28,8 @@ export default function PreorderReminders({ token }) {
     }
     return [...grouped.values()];
   }, [items]);
+  const orderPages = useListPagination(orders);
+  const receivedPages = useListPagination(receivedItems);
   const units = items.reduce((sum, item) => sum + Math.max(0, Number(item.quantity || 0) - Number(item.preorder_received_quantity || 0)), 0);
   const receivedUnits = receivedItems.reduce((sum, item) => sum + Number(item.preorder_received_quantity || 0), 0);
 
@@ -44,7 +48,7 @@ export default function PreorderReminders({ token }) {
       {!loading && !error && orders.length === 0 && <p className="mt-5 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">No confirmed preorders are waiting to be ordered.</p>}
       {!loading && !error && orders.length > 0 && (
         <div className="mt-5 space-y-3">
-          {orders.map((order) => (
+          {orderPages.items.map((order) => (
             <article key={order.id} className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50/40 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <p className="font-bold text-emerald-950">{order.number}</p>
@@ -57,6 +61,7 @@ export default function PreorderReminders({ token }) {
           ))}
         </div>
       )}
+      <ListPagination pagination={orderPages} />
       {!loading && !error && (
         <div className="mt-7 border-t border-stone-200 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -65,11 +70,12 @@ export default function PreorderReminders({ token }) {
           </div>
           {receivedItems.length === 0 ? <p className="mt-3 text-sm text-slate-500">No preorder items have been recorded as received.</p> : (
             <ul className="mt-3 space-y-2">
-              {receivedItems.map((item) => <li key={item.order_item_id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 p-3 text-sm"><span>{item.product_name} · {item.color} · {item.size} · Received {item.preorder_received_quantity} of {item.quantity}</span><Link className="font-semibold text-emerald-800 underline" to={`/orders/${item.order_id}`}>{item.order_number}</Link></li>)}
+              {receivedPages.items.map((item) => <li key={item.order_item_id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 p-3 text-sm"><span>{item.product_name} · {item.color} · {item.size} · Received {item.preorder_received_quantity} of {item.quantity}</span><Link className="font-semibold text-emerald-800 underline" to={`/orders/${item.order_id}`}>{item.order_number}</Link></li>)}
             </ul>
           )}
         </div>
       )}
+      <ListPagination pagination={receivedPages} />
     </section>
   );
 }

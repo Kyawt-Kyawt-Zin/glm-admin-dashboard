@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import SelectChevron from "./SelectChevron.jsx";
 import { useState } from "react";
 import { correctOrderStatus, updateOrderStatus, updatePreorderReceivedQuantity } from "../services/api.js";
@@ -112,6 +114,9 @@ function OrderDetailsPanel({
   currentUser,
 }) {
   const { order, items, payments } = details;
+  const itemPages = useListPagination(items);
+  const receivedPages = useListPagination(items);
+  const paymentPages = useListPagination(payments);
 
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [isConfirmingStatus, setIsConfirmingStatus] = useState(false);
@@ -451,7 +456,7 @@ function OrderDetailsPanel({
             </thead>
 
             <tbody>
-              {items.map((item) => (
+              {itemPages.items.map((item) => (
                 <tr
                   className="border-b border-stone-100 last:border-b-0"
                   key={item.id}
@@ -471,6 +476,7 @@ function OrderDetailsPanel({
               ))}
             </tbody>
           </table>
+          <ListPagination pagination={itemPages} />
         </div>
       </div>
 
@@ -493,7 +499,8 @@ function OrderDetailsPanel({
           <h4 className="font-semibold text-emerald-950">Preorder items received</h4>
           <p className="mt-1 text-sm text-slate-600">Record items received for this order. These items are reserved for this customer and are not added to available shop stock.</p>
           <div className="mt-3 space-y-3">
-            {items.map((item) => <PreorderReceiptEditor key={item.id} item={item} order={order} token={token} onUpdated={onStatusUpdated} />)}
+            {receivedPages.items.map((item) => <PreorderReceiptEditor key={item.id} item={item} order={order} token={token} onUpdated={onStatusUpdated} />)}
+            <ListPagination pagination={receivedPages} />
           </div>
         </section>
       )}
@@ -513,7 +520,7 @@ function OrderDetailsPanel({
             </thead>
 
             <tbody>
-              {payments.map((payment) => (
+              {paymentPages.items.map((payment) => (
                 <tr
                   className="border-b border-stone-100 last:border-b-0"
                   key={payment.id}
@@ -534,6 +541,7 @@ function OrderDetailsPanel({
               ))}
             </tbody>
           </table>
+          <ListPagination pagination={paymentPages} />
         </div>
       </div>
     </section>

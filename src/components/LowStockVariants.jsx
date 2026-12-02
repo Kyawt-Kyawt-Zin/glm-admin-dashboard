@@ -1,8 +1,11 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import { useEffect, useState } from "react";
 import { getLowStockVariants } from "../services/api.js";
 
 function LowStockVariants({ token }) {
   const [variants, setVariants] = useState([]);
+  const pagination = useListPagination(variants);
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
@@ -28,7 +31,7 @@ function LowStockVariants({ token }) {
         </p>
         <h3 className="mt-1 text-xl font-bold">Low-stock variants</h3>
         <p className="mt-1 text-sm text-slate-500">
-          Active in-stock variants with three or fewer items remaining.
+          Active in-stock variants with one or two items remaining.
         </p>
       </div>
 
@@ -40,13 +43,13 @@ function LowStockVariants({ token }) {
 
       {!errorMessage && variants.length === 0 && (
         <p className="rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800">
-          Good news: all active in-stock variants have more than three items.
+          No active variants currently have one or two items remaining.
         </p>
       )}
 
       {!errorMessage && variants.length > 0 && (
         <div className="space-y-3">
-          {variants.map((variant) => (
+          {pagination.items.map((variant) => (
             <article
               className="flex flex-col gap-3 rounded-xl border border-stone-200 p-4 sm:flex-row sm:items-center sm:justify-between"
               key={variant.variant_id}
@@ -75,6 +78,7 @@ function LowStockVariants({ token }) {
           ))}
         </div>
       )}
+      <ListPagination pagination={pagination} />
     </section>
   );
 }

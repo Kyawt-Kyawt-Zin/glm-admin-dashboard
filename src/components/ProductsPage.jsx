@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import SelectChevron from "./SelectChevron.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { getProductImageUrl, getProducts } from "../services/api.js";
@@ -55,6 +57,8 @@ function ProductsPage() {
   const activeCount = products.filter((product) =>
     Boolean(product.is_active),
   ).length;
+
+  const pagination = useListPagination(filteredProducts);
 
   return (
     <section className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
@@ -140,7 +144,7 @@ function ProductsPage() {
 
       {!isLoading && !errorMessage && filteredProducts.length > 0 && (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {filteredProducts.map((product) => {
+          {pagination.items.map((product) => {
             const imageUrl = getProductImageUrl(product.primary_image_path);
 
             return (
@@ -210,6 +214,7 @@ function ProductsPage() {
           })}
         </div>
       )}
+      <ListPagination pagination={pagination} />
     </section>
   );
 }

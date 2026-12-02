@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Landmark, RotateCcw, WalletCards, Eye, X } from "lucide-react";
@@ -118,6 +120,8 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
       setIsRefunding(false);
     }
   };
+
+  const pagination = useListPagination(displayedPayments);
 
   return (
     <section className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
@@ -254,7 +258,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
             </thead>
 
             <tbody>
-              {displayedPayments.map((payment) => (
+              {pagination.items.map((payment) => (
                 <tr
                   className="border-b border-stone-100 text-sm last:border-b-0 hover:bg-emerald-50/50"
                   key={payment.id}
@@ -433,6 +437,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
           </div>
         </form>
       )}
+      <ListPagination pagination={pagination} />
     </section>
   );
 }

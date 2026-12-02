@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import { useConfirm } from "./ConfirmDialog.jsx";
 import { useCallback, useEffect, useState } from "react";
 import { Power, Pencil, Landmark, Plus, Settings2 } from "lucide-react";
@@ -23,6 +25,7 @@ const emptyBankAccountForm = {
 export default function SettingsPage({ token }) {
   const confirm = useConfirm();
   const [accounts, setAccounts] = useState([]);
+  const accountPages = useListPagination(accounts);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -459,7 +462,7 @@ export default function SettingsPage({ token }) {
                 </thead>
 
                 <tbody>
-                  {accounts.map((account) => (
+                  {accountPages.items.map((account) => (
                     <tr
                       className="border-b border-stone-100 text-sm last:border-b-0 hover:bg-emerald-50/50"
                       key={account.id}
@@ -546,6 +549,7 @@ export default function SettingsPage({ token }) {
                   ))}
                 </tbody>
               </table>
+              <ListPagination pagination={accountPages} />
             </div>
           )}
         </div>

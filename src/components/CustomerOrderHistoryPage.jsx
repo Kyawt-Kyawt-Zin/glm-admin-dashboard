@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Eye, PackageOpen } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -69,6 +71,8 @@ function CustomerOrderHistoryPage({ token }) {
     loadCustomerHistory();
   }, [customerId, token]);
 
+  const pagination = useListPagination(history?.orders || []);
+
   if (isLoading) {
     return (
       <p className="rounded-2xl bg-white p-6 text-sm text-slate-600 shadow-sm">
@@ -97,7 +101,9 @@ function CustomerOrderHistoryPage({ token }) {
     );
   }
 
-  const { customer, orders = [] } = history;
+  const { customer } = history;
+
+
 
   return (
     <div className="space-y-5">
@@ -186,7 +192,7 @@ function CustomerOrderHistoryPage({ token }) {
               </thead>
 
               <tbody>
-                {orders.map((order) => (
+                {pagination.items.map((order) => (
                   <tr
                     className="border-b border-stone-100 last:border-b-0 hover:bg-emerald-50/50"
                     key={order.id}
@@ -238,7 +244,8 @@ function CustomerOrderHistoryPage({ token }) {
             </table>
           </div>
         )}
-      </section>
+        <ListPagination pagination={pagination} />
+    </section>
     </div>
   );
 }

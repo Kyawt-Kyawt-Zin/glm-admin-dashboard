@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, MessageSquare } from "lucide-react";
@@ -82,6 +84,8 @@ export default function FeedbackPage({ token }) {
   const newFeedbackCount = feedbackItems.filter(
     (feedback) => feedback.status === "new",
   ).length;
+
+  const pagination = useListPagination(filteredFeedback);
 
   return (
     <section className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
@@ -184,7 +188,7 @@ export default function FeedbackPage({ token }) {
             </thead>
 
             <tbody>
-              {filteredFeedback.map((feedback) => (
+              {pagination.items.map((feedback) => (
                 <tr
                   className="border-b border-stone-100 text-sm last:border-b-0 hover:bg-emerald-50/50"
                   key={feedback.id}
@@ -246,6 +250,7 @@ export default function FeedbackPage({ token }) {
           </table>
         </div>
       )}
+      <ListPagination pagination={pagination} />
     </section>
   );
 }

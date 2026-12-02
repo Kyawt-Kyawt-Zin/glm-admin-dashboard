@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import { useConfirm } from "./ConfirmDialog.jsx";
 import { useEffect, useState } from "react";
 import {
@@ -35,6 +37,8 @@ export default function ProductEditPage({ token }) {
   const [categories, setCategories] = useState([]);
   const [variants, setVariants] = useState([]);
   const [images, setImages] = useState([]);
+  const variantPages = useListPagination(variants);
+  const imagePages = useListPagination(images);
   const [form, setForm] = useState({
     categoryId: "",
     name: "",
@@ -693,7 +697,7 @@ export default function ProductEditPage({ token }) {
               </thead>
 
               <tbody>
-                {variants.map((variant) => (
+                {variantPages.items.map((variant) => (
                   <tr
                     className="border-b border-stone-100 text-sm last:border-b-0"
                     key={variant.id}
@@ -769,6 +773,7 @@ export default function ProductEditPage({ token }) {
                 ))}
               </tbody>
             </table>
+            <ListPagination pagination={variantPages} />
           </div>
         )}
       </section>
@@ -817,7 +822,7 @@ export default function ProductEditPage({ token }) {
           </p>
         ) : (
           <div className="mt-5 grid gap-5 lg:grid-cols-2">
-            {images.map((image) => {
+            {imagePages.items.map((image) => {
               const isDeleting = pendingDeleteImageId === image.id;
               const isWorking = imageActionId === image.id;
 
@@ -949,6 +954,7 @@ export default function ProductEditPage({ token }) {
             })}
           </div>
         )}
+        <ListPagination pagination={imagePages} />
       </section>
 
       <div className="mt-8 border-t border-stone-200 pt-6">

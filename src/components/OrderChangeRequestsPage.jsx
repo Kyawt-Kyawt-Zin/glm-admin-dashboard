@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import { useEffect, useMemo, useState } from "react";
 import { ClipboardList, Eye } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -103,6 +105,8 @@ export default function OrderChangeRequestsPage({
     },
   ];
 
+  const pagination = useListPagination(visibleRequests);
+
   return (
     <section className="mx-auto w-full max-w-7xl">
       <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
@@ -201,7 +205,7 @@ export default function OrderChangeRequestsPage({
               </thead>
 
               <tbody>
-                {visibleRequests.map((request) => (
+                {pagination.items.map((request) => (
                   <tr
                     className="border-b border-stone-100 last:border-b-0"
                     key={request.id}
@@ -271,6 +275,7 @@ export default function OrderChangeRequestsPage({
           </div>
         )}
       </div>
+      <ListPagination pagination={pagination} />
     </section>
   );
 }

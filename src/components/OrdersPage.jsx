@@ -1,3 +1,5 @@
+import { ListPagination } from "./ListPagination.jsx";
+import { useListPagination } from "./useListPagination.js";
 import SelectChevron from "./SelectChevron.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -131,6 +133,8 @@ function OrdersPage({ token, currentUser }) {
     }
   };
 
+  const pagination = useListPagination(filteredOrders);
+
   return (
     <section className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
       <div className="mb-6">
@@ -209,7 +213,7 @@ function OrdersPage({ token, currentUser }) {
       {!errorMessage && filteredOrders.length > 0 && (
         <>
           <div className="space-y-4 lg:hidden">
-            {filteredOrders.map((order) => (
+            {pagination.items.map((order) => (
               <article key={order.id} className="rounded-xl border border-stone-200 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -249,7 +253,7 @@ function OrdersPage({ token, currentUser }) {
             </thead>
 
             <tbody>
-              {filteredOrders.map((order) => (
+              {pagination.items.map((order) => (
                 <tr
                   className={`border-b border-stone-100 last:border-b-0 ${
                     selectedOrderDetails?.order.id === order.id
@@ -349,6 +353,7 @@ function OrdersPage({ token, currentUser }) {
           )}
         </>
       )}
+      <ListPagination pagination={pagination} />
     </section>
   );
 }
