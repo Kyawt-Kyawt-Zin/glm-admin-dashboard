@@ -42,6 +42,8 @@ import FeedbackDetailPage from "./components/FeedbackDetailPage.jsx";
 import OrderChangeRequestsPage from "./components/OrderChangeRequestsPage.jsx";
 import OrderChangeRequestDetailPage from "./components/OrderChangeRequestDetailPage.jsx";
 import SettingsPage from "./components/SettingsPage.jsx";
+import StaffManagementPage from "./components/StaffManagementPage.jsx";
+import StaffRecoveryPage from "./components/StaffRecoveryPage.jsx";
 
 const menuItems = [
   { label: "Dashboard", to: "/" },
@@ -54,6 +56,7 @@ const menuItems = [
   { label: "Products", to: "/products" },
   { label: "Categories", to: "/categories" },
   { label: "Customers", to: "/customers", adminOnly: true },
+  { label: "Staff", to: "/staff", adminOnly: true },
   { label: "Feedback", to: "/feedback" },
   { label: "Inventory", to: "/inventory" },
   { label: "Settings", to: "/settings", adminOnly: true },
@@ -82,6 +85,7 @@ const pageTitles = {
   "/products": "Products",
   "/categories": "Categories",
   "/customers": "Customers",
+  "/staff": "Staff management",
 
   "/feedback": "Feedback",
   "/inventory": "Inventory",
@@ -260,6 +264,10 @@ function App() {
 
     setSession(null);
   };
+
+  if (["/forgot-password", "/reset-password", "/verify-email"].includes(location.pathname)) {
+    return <StaffRecoveryPage mode={location.pathname === "/forgot-password" ? "forgot" : location.pathname === "/reset-password" ? "reset" : "verify"} />;
+  }
 
   if (!session) {
     return <LoginPage onLogin={handleLogin} sessionMessage={sessionMessage} />;
@@ -557,6 +565,8 @@ function App() {
                 path="/categories/:categoryId"
                 element={<CategoryEditPage token={session.token} />}
               />
+
+              <Route path="/staff" element={session.user.role === "admin" ? <StaffManagementPage token={session.token} /> : <Navigate replace to="/" />} />
 
               <Route
                 path="/customers"

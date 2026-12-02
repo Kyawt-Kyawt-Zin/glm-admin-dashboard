@@ -626,3 +626,11 @@ export const updateBankAccountStatus = async (token, accountId, isActive) => {
     body: JSON.stringify({ isActive }),
   });
 };
+export const getStaff = token => request("/staff", {headers:{Authorization:`Bearer ${token}`}});
+export const inviteStaff = (token, data) => request("/staff", {method:"POST",headers:{Authorization:`Bearer ${token}`},body:JSON.stringify(data)});
+export const resendStaffInvitation = (token, id) => request(`/staff/${id}/resend`, {method:"POST",headers:{Authorization:`Bearer ${token}`}});
+export const setStaffStatus = (token, id, isActive) => request(`/staff/${id}/status`, {method:"PATCH",headers:{Authorization:`Bearer ${token}`},body:JSON.stringify({isActive})});
+export const requestStaffReset = email => request("/staff/forgot-password", {method:"POST",body:JSON.stringify({email})});
+export const completeStaffReset = (token, password) => request("/staff/reset-password", {method:"POST",body:JSON.stringify({token,password})});
+export const requestAdminEmailChange = (token, email, password) => request("/staff/my-email", {method:"POST",headers:{Authorization:`Bearer ${token}`},body:JSON.stringify({email,password})});
+export const verifyAdminEmail = token => request("/staff/verify-email", {method:"POST",body:JSON.stringify({token})});

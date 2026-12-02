@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import goldenLoomLogo from "../assets/golden-loom-logo.png";
 import { login } from "../services/api.js";
@@ -151,6 +152,8 @@ function LoginPage({ onLogin, sessionMessage }) {
                 </p>
               )}
             </label>
+
+            <Link to="/forgot-password" state={{email:email.trim()}} className="inline-block text-sm font-semibold text-emerald-800 underline">Forgot password?</Link>
 
             {errorMessage && (
               <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
