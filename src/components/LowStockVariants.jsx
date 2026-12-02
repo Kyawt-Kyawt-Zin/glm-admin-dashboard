@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useEffect, useState } from "react";
@@ -7,6 +8,7 @@ function LowStockVariants({ token }) {
   const [variants, setVariants] = useState([]);
   const pagination = useListPagination(variants);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadLowStockVariants = async () => {
@@ -17,6 +19,8 @@ function LowStockVariants({ token }) {
         setVariants(variantsData);
       } catch (error) {
         setErrorMessage(error.message);
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -35,19 +39,21 @@ function LowStockVariants({ token }) {
         </p>
       </div>
 
+      {isLoading && <LoadingState label="Loading low-stock variants" />}
+
       {errorMessage && (
         <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
           Unable to load low-stock variants: {errorMessage}
         </p>
       )}
 
-      {!errorMessage && variants.length === 0 && (
+      {!isLoading && !errorMessage && variants.length === 0 && (
         <p className="rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800">
           No active variants currently have one or two items remaining.
         </p>
       )}
 
-      {!errorMessage && variants.length > 0 && (
+      {!isLoading && !errorMessage && variants.length > 0 && (
         <div className="space-y-3">
           {pagination.items.map((variant) => (
             <article

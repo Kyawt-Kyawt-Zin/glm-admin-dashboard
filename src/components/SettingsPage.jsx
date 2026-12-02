@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useConfirm } from "./ConfirmDialog.jsx";
@@ -428,9 +429,7 @@ export default function SettingsPage({ token }) {
           )}
 
           {isLoading && (
-            <p className="mt-5 rounded-xl bg-stone-50 p-4 text-sm text-slate-600">
-              Loading bank accounts...
-            </p>
+            <LoadingState label="Loading bank accounts" />
           )}
 
           {!isLoading && errorMessage && (

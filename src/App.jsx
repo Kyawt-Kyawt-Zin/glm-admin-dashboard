@@ -441,6 +441,7 @@ function App() {
                 element={
                   <OrdersPage
                     currentUser={session.user}
+                    onPendingOrderCountChange={setPendingOrderCount}
                     token={session.token}
                   />
                 }

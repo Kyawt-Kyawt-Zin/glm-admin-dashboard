@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useEffect, useMemo, useState } from "react";
@@ -43,7 +44,7 @@ export default function PreorderReminders({ token }) {
         </div>
         {!loading && !error && <p className="rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-900">{orders.length} {orders.length === 1 ? "order" : "orders"} · {units} {units === 1 ? "item" : "items"}</p>}
       </div>
-      {loading && <p className="mt-5 text-sm text-slate-500">Loading preorder reminders…</p>}
+      {loading && <LoadingState label="Loading preorder reminders" />}
       {error && <p role="alert" className="mt-5 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {!loading && !error && orders.length === 0 && <p className="mt-5 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">No confirmed preorders are waiting to be ordered.</p>}
       {!loading && !error && orders.length > 0 && (

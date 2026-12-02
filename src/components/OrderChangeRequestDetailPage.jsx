@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check, ClipboardList, LoaderCircle, X } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -120,9 +121,7 @@ export default function OrderChangeRequestDetailPage({
 
   if (isLoading) {
     return (
-      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-sm text-slate-500 shadow-sm">
-        Loading order change request...
-      </div>
+      <LoadingState label="Loading order change request" />
     );
   }
 

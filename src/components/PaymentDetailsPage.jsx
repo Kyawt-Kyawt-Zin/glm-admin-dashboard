@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useConfirm } from "./ConfirmDialog.jsx";
 import { useEffect, useState } from "react";
 import {
@@ -179,9 +180,7 @@ function PaymentDetailsPage({ token, onPaymentTasksChanged }) {
 
   if (isLoading) {
     return (
-      <p className="rounded-2xl bg-white p-6 text-sm text-slate-600 shadow-sm">
-        Loading payment details...
-      </p>
+      <LoadingState label="Loading payment details" />
     );
   }
 

@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useEffect, useState } from "react";
@@ -75,9 +76,7 @@ function CustomerOrderHistoryPage({ token }) {
 
   if (isLoading) {
     return (
-      <p className="rounded-2xl bg-white p-6 text-sm text-slate-600 shadow-sm">
-        Loading customer history...
-      </p>
+      <LoadingState label="Loading customer history" />
     );
   }
 

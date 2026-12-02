@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useEffect, useState } from "react";
 import { getProductVariants } from "../services/api.js";
 
@@ -196,7 +197,7 @@ export default function InventoryPage({ token }) {
         </div>
       </form>
 
-      {isLoading && <p className="mt-8 text-slate-500">Loading inventory…</p>}
+      {isLoading && <LoadingState label="Loading inventory" />}
 
       {errorMessage && (
         <p className="mt-8 rounded-xl bg-red-50 p-4 text-sm text-red-700">

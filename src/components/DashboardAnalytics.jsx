@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -296,9 +297,7 @@ function DashboardAnalytics({ token }) {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex h-full items-center justify-center text-sm text-slate-500">
-              Loading daily order report…
-            </div>
+            <LoadingState label="Loading daily order report" />
           )}
         </div>
       </article>
@@ -314,9 +313,7 @@ function DashboardAnalytics({ token }) {
 
         <div className="mt-6 h-[280px]">
           {isLoading ? (
-            <div className="flex h-full items-center justify-center text-sm text-slate-500">
-              Loading order statuses…
-            </div>
+            <LoadingState label="Loading order statuses" />
           ) : statusData.length === 0 ? (
             <div className="flex h-full items-center justify-center text-sm text-slate-500">
               No orders are available yet.

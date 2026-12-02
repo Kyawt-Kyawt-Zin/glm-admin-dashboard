@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useEffect, useState } from "react";
@@ -202,9 +203,7 @@ export default function CategoriesPage({ token }) {
       )}
 
       {isLoading && (
-        <p className="mt-6 rounded-xl bg-stone-50 p-4 text-sm text-slate-600">
-          Loading categories...
-        </p>
+        <LoadingState label="Loading categories" />
       )}
 
       {!isLoading && errorMessage && (

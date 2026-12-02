@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -32,9 +33,7 @@ function OrderStatusHistoryPage({ token }) {
 
   if (isLoading) {
     return (
-      <p className="rounded-2xl bg-white p-6 text-sm text-slate-600 shadow-sm">
-        Loading status history...
-      </p>
+      <LoadingState label="Loading status history" />
     );
   }
 

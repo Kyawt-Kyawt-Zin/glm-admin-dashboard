@@ -1,3 +1,5 @@
+import LoadableImage from "./LoadableImage.jsx";
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useConfirm } from "./ConfirmDialog.jsx";
@@ -318,7 +320,7 @@ export default function ProductEditPage({ token }) {
   if (isLoading) {
     return (
       <section className="rounded-2xl bg-white p-6 shadow-sm">
-        <p className="text-sm text-slate-600">Loading product...</p>
+        <LoadingState label="Loading product" />
       </section>
     );
   }
@@ -831,11 +833,7 @@ export default function ProductEditPage({ token }) {
                   className="overflow-hidden rounded-2xl border border-stone-200 bg-white"
                   key={image.id}
                 >
-                  <img
-                    alt={image.alt_text || `${product.name} product image`}
-                    className="h-52 w-full object-cover"
-                    src={getProductImageUrl(image.image_path)}
-                  />
+                  <LoadableImage alt={image.alt_text || `${product.name} product image`} className="h-52 w-full" imageClassName="object-cover" src={getProductImageUrl(image.image_path)} />
 
                   <div className="p-5">
                     <div className="flex flex-wrap items-center justify-between gap-3">

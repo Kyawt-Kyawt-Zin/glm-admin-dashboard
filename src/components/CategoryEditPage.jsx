@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -135,7 +136,7 @@ export default function CategoryEditPage({ token }) {
   if (isLoading) {
     return (
       <section className="rounded-2xl bg-white p-6 shadow-sm">
-        <p className="text-sm text-slate-600">Loading category...</p>
+        <LoadingState label="Loading category" />
       </section>
     );
   }

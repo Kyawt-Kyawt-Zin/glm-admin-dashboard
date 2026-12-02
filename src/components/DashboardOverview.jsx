@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getDashboardOverview } from "../services/api.js";
@@ -47,6 +48,8 @@ function DashboardOverview({ token }) {
       </p>
     );
   }
+
+  if (!overview) return <LoadingState label="Loading dashboard" />;
 
   return (
     <>

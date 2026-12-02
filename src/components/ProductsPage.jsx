@@ -1,3 +1,5 @@
+import LoadableImage from "./LoadableImage.jsx";
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import SelectChevron from "./SelectChevron.jsx";
@@ -125,9 +127,7 @@ function ProductsPage() {
       </div>
 
       {isLoading && (
-        <p className="mt-6 rounded-xl bg-stone-50 p-4 text-sm text-slate-600">
-          Loading products...
-        </p>
+        <LoadingState label="Loading products" />
       )}
 
       {!isLoading && errorMessage && (
@@ -154,11 +154,7 @@ function ProductsPage() {
               >
                 <div className="relative flex h-48 items-center justify-center bg-stone-100">
                   {imageUrl ? (
-                    <img
-                      alt={product.name}
-                      className="h-full w-full object-cover"
-                      src={imageUrl}
-                    />
+                    <LoadableImage alt={product.name} className="h-full w-full" imageClassName="object-cover" src={imageUrl} />
                   ) : (
                     <p className="text-sm text-slate-500">No primary image</p>
                   )}

@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useConfirm } from "./ConfirmDialog.jsx";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -245,9 +246,7 @@ export default function CustomersPage({ token }) {
       </div>
 
       {isLoading && (
-        <p className="mt-6 rounded-xl bg-stone-50 p-4 text-sm text-slate-600">
-          Loading customers...
-        </p>
+        <LoadingState label="Loading customers" />
       )}
 
       {!isLoading && errorMessage && (

@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getOrderById, getOrders } from "../services/api.js";
 import OrderDetailsPanel from "./OrderDetailsPanel.jsx";
-import { Eye, BookOpen } from "lucide-react";
+import { Eye, BookOpen, RefreshCw } from "lucide-react";
+import LoadingState from "./LoadingState.jsx";
 
 const formatCurrency = (amount) => {
   return new Intl.NumberFormat("en-AE", {
@@ -45,8 +46,12 @@ const ongoingStatuses = [
 
 const completedStatuses = ["delivered", "picked_up"];
 
-function OrdersPage({ token, currentUser }) {
+function OrdersPage({ token, currentUser, onPendingOrderCountChange }) {
   const [orders, setOrders] = useState([]);
+  const [isLoadingOrders, setIsLoadingOrders] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [hasLoadedOrders, setHasLoadedOrders] = useState(false);
+  const [refreshMessage, setRefreshMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedOrderDetails, setSelectedOrderDetails] = useState(null);
   const [detailsError, setDetailsError] = useState("");
@@ -57,20 +62,19 @@ function OrdersPage({ token, currentUser }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const loadOrders = async () => {
-      try {
-        setErrorMessage("");
-
-        const ordersData = await getOrders(token);
-        setOrders(ordersData);
-      } catch (error) {
-        setErrorMessage(error.message);
-      }
-    };
-
-    loadOrders();
-  }, [token]);
-
+    let active = true;
+    setIsLoadingOrders(true);
+    getOrders(token).then((data) => {
+      if (!active) return;
+      setOrders(data);
+      setHasLoadedOrders(true);
+      setErrorMessage("");
+      onPendingOrderCountChange?.(data.filter((order) => order.status === "pending").length);
+    }).catch((error) => {
+      if (active) setErrorMessage(error.message || "Unable to load orders.");
+    }).finally(() => { if (active) setIsLoadingOrders(false); });
+    return () => { active = false; };
+  }, [token, onPendingOrderCountChange]);
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       const matchesGroup =
@@ -134,6 +138,23 @@ function OrdersPage({ token, currentUser }) {
   };
 
   const pagination = useListPagination(filteredOrders);
+  const refreshOrders = async () => {
+    try {
+      setIsRefreshing(true);
+      setErrorMessage("");
+      setRefreshMessage("");
+      const data = await getOrders(token);
+      setOrders(data);
+      setHasLoadedOrders(true);
+      onPendingOrderCountChange?.(data.filter((order) => order.status === "pending").length);
+      pagination.setPage(1);
+      setRefreshMessage("Orders updated. Current filters still apply.");
+    } catch (error) {
+      setErrorMessage(error.message || "Unable to refresh orders.");
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   return (
     <section className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
@@ -145,7 +166,15 @@ function OrdersPage({ token, currentUser }) {
         </p>
       </div>
 
-      <div className="mb-6 flex flex-col gap-4">
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <button type="button" onClick={refreshOrders} disabled={isLoadingOrders || isRefreshing} aria-busy={isRefreshing} className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-900 shadow-sm transition hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60">
+          <RefreshCw aria-hidden="true" size={17} className={isRefreshing ? "animate-spin motion-reduce:animate-none" : ""} />
+          {isRefreshing ? "Refreshing orders…" : "Refresh orders"}
+        </button>
+        <span role="status" className="text-sm text-emerald-800">{refreshMessage}</span>
+      </div>
+      {isLoadingOrders && <LoadingState label="Loading orders" />}
+      {hasLoadedOrders && <div className="mb-6 flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
           {[
             ["all", "All orders"],
@@ -196,21 +225,22 @@ function OrdersPage({ token, currentUser }) {
             </select><SelectChevron /></span>
           </label>
         )}
-      </div>
+      </div>}
 
       {errorMessage && (
-        <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
           Unable to load orders: {errorMessage}
+          <button type="button" onClick={refreshOrders} disabled={isRefreshing} className="ml-3 font-semibold underline">Try again</button>
         </p>
       )}
 
-      {!errorMessage && filteredOrders.length === 0 && (
+      {hasLoadedOrders && !isLoadingOrders && filteredOrders.length === 0 && (
         <p className="rounded-lg bg-stone-50 p-4 text-sm text-slate-600">
           No orders match the selected filters or search.
         </p>
       )}
 
-      {!errorMessage && filteredOrders.length > 0 && (
+      {hasLoadedOrders && !isLoadingOrders && filteredOrders.length > 0 && (
         <>
           <div className="space-y-4 lg:hidden">
             {pagination.items.map((order) => (

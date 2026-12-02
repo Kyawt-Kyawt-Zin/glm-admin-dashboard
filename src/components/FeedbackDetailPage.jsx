@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -117,9 +118,7 @@ export default function FeedbackDetailPage({ token }) {
 
   if (isLoading) {
     return (
-      <p className="rounded-xl bg-stone-50 p-4 text-sm text-slate-600">
-        Loading feedback details...
-      </p>
+      <LoadingState label="Loading feedback details" />
     );
   }
 

@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { useEffect, useState } from "react";
 import { getRecentOrders } from "../services/api.js";
 
@@ -23,6 +24,7 @@ const formatText = (value) => {
 function RecentOrders({ token }) {
   const [orders, setOrders] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadRecentOrders = async () => {
@@ -33,6 +35,8 @@ function RecentOrders({ token }) {
         setOrders(ordersData);
       } catch (error) {
         setErrorMessage(error.message);
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -46,19 +50,21 @@ function RecentOrders({ token }) {
         <h3 className="mt-1 text-xl font-bold">Recent orders</h3>
       </div>
 
+      {isLoading && <LoadingState label="Loading recent orders" />}
+
       {errorMessage && (
         <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
           Unable to load recent orders: {errorMessage}
         </p>
       )}
 
-      {!errorMessage && orders.length === 0 && (
+      {!isLoading && !errorMessage && orders.length === 0 && (
         <p className="py-6 text-sm text-slate-500">
           No orders have been created yet.
         </p>
       )}
 
-      {!errorMessage && orders.length > 0 && (
+      {!isLoading && !errorMessage && orders.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[700px] text-left text-sm">
             <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-slate-500">

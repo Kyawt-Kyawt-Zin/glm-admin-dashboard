@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useCallback, useEffect, useState } from "react";
@@ -212,9 +213,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
       )}
 
       {isLoading && (
-        <p className="mt-6 rounded-xl bg-stone-50 p-4 text-sm text-slate-600">
-          Loading payment tasks...
-        </p>
+        <LoadingState label="Loading payment tasks" />
       )}
 
       {!isLoading && errorMessage && (

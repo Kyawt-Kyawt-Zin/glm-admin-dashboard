@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useEffect, useMemo, useState } from "react";
@@ -156,9 +157,7 @@ export default function FeedbackPage({ token }) {
       </div>
 
       {isLoading && (
-        <p className="mt-6 rounded-xl bg-stone-50 p-4 text-sm text-slate-600">
-          Loading customer feedback...
-        </p>
+        <LoadingState label="Loading customer feedback" />
       )}
 
       {!isLoading && errorMessage && (

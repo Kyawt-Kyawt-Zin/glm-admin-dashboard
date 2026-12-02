@@ -1,3 +1,4 @@
+import LoadingState from "./LoadingState.jsx";
 import { ListPagination } from "./ListPagination.jsx";
 import { useListPagination } from "./useListPagination.js";
 import { useEffect, useMemo, useState } from "react";
@@ -165,9 +166,7 @@ export default function OrderChangeRequestsPage({
         )}
 
         {isLoading && (
-          <p className="mt-6 rounded-xl bg-stone-50 p-5 text-sm text-slate-500">
-            Loading order change requests...
-          </p>
+          <LoadingState label="Loading order change requests" />
         )}
 
         {!isLoading && !errorMessage && visibleRequests.length === 0 && (
