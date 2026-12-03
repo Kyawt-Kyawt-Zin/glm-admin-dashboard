@@ -98,7 +98,7 @@ function LoginPage({ onLogin, sessionMessage }) {
           <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
             <label className="block">
               <span className="text-sm font-semibold text-slate-700">
-                Email
+                Email <span className="text-red-600">(Required)</span>
               </span>
               <input
                 className="mt-2 w-full rounded-lg border border-stone-300 px-4 py-2.5 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
@@ -115,7 +115,7 @@ function LoginPage({ onLogin, sessionMessage }) {
 
             <label className="block">
               <span className="text-sm font-semibold text-slate-700">
-                Password
+                Password <span className="text-red-600">(Required)</span>
               </span>
               <div className="relative mt-2">
                 <input

@@ -116,7 +116,7 @@ export default function ProductCreatePage({ token }) {
             className="mb-2 block text-sm font-semibold text-slate-700"
             htmlFor="categoryId"
           >
-            Category
+            Category <span className="text-red-600">(Required)</span>
           </label>
 
           <div className="relative">
@@ -157,7 +157,7 @@ export default function ProductCreatePage({ token }) {
             className="mb-2 block text-sm font-semibold text-slate-700"
             htmlFor="name"
           >
-            Product name
+            Product name <span className="text-red-600">(Required)</span>
           </label>
 
           <input
@@ -205,7 +205,7 @@ export default function ProductCreatePage({ token }) {
             className="mb-2 block text-sm font-semibold text-slate-700"
             htmlFor="description"
           >
-            Description
+            Description <span className="text-red-600">(Required)</span>
           </label>
 
           <textarea

@@ -21,7 +21,8 @@ const request = async (path, options = {}) => {
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.dispatchEvent(new Event("glm-session-expired"));
+      const token = headers.Authorization?.startsWith("Bearer ") ? headers.Authorization.slice(7) : null;
+      if (token) window.dispatchEvent(new CustomEvent("glm-session-expired", { detail: { token } }));
     }
 
     throw new Error(result?.message || "Something went wrong");
@@ -29,6 +30,8 @@ const request = async (path, options = {}) => {
 
   return result?.data;
 };
+
+export const checkCurrentSession = token => request("/auth/me", {headers:{Authorization:`Bearer ${token}`}});
 
 export const login = async ({ email, password }) => {
   return request("/auth/login", {
@@ -485,7 +488,8 @@ export const getPaymentProofBlob = async (token, paymentId) => {
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.dispatchEvent(new Event("glm-session-expired"));
+      const token = headers.Authorization?.startsWith("Bearer ") ? headers.Authorization.slice(7) : null;
+      if (token) window.dispatchEvent(new CustomEvent("glm-session-expired", { detail: { token } }));
     }
 
     const contentType = response.headers.get("content-type") || "";

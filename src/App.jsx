@@ -16,6 +16,7 @@ import PreorderReminders from "./components/PreorderReminders.jsx";
 import DashboardAnalytics from "./components/DashboardAnalytics.jsx";
 import {
   getOrders,
+  checkCurrentSession,
   getOrderChangeRequests,
   getPendingDeposits,
   getRefundPendingPayments,
@@ -43,6 +44,7 @@ import OrderChangeRequestsPage from "./components/OrderChangeRequestsPage.jsx";
 import OrderChangeRequestDetailPage from "./components/OrderChangeRequestDetailPage.jsx";
 import SettingsPage from "./components/SettingsPage.jsx";
 import StaffManagementPage from "./components/StaffManagementPage.jsx";
+import StaffProfilePage from "./components/StaffProfilePage.jsx";
 import StaffRecoveryPage from "./components/StaffRecoveryPage.jsx";
 
 const menuItems = [
@@ -86,6 +88,7 @@ const pageTitles = {
   "/categories": "Categories",
   "/customers": "Customers",
   "/staff": "Staff management",
+  "/profile": "My profile",
 
   "/feedback": "Feedback",
   "/inventory": "Inventory",
@@ -137,8 +140,10 @@ function App() {
   const [sessionMessage, setSessionMessage] = useState("");
 
   useEffect(() => {
-    const handleSessionExpired = () => {
-      localStorage.removeItem("glmAdminSession");
+    const handleSessionExpired = (event) => {
+      if (event.detail?.token !== session?.token) return;
+      const saved = loadSavedSession();
+      if (saved?.token === session.token) localStorage.removeItem("glmAdminSession");
       setSession(null);
       setSessionMessage(
         "Your session expired for security. Please sign in again.",
@@ -151,7 +156,7 @@ function App() {
     return () => {
       window.removeEventListener("glm-session-expired", handleSessionExpired);
     };
-  }, []);
+  }, [session?.token]);
 
   const loadPendingOrderCount = useCallback(async () => {
     if (!session?.token) {
@@ -225,6 +230,12 @@ function App() {
     return () => window.clearInterval(intervalId);
   }, [loadPendingRequestCount, session?.token]);
 
+  useEffect(() => {
+    if (!session?.token) return undefined;
+    const timer = window.setInterval(() => { checkCurrentSession(session.token).catch(() => {}); }, 30000);
+    return () => window.clearInterval(timer);
+  }, [session?.token]);
+
   const navigate = useNavigate();
   const location = useLocation();
   const pageTitle = location.pathname.endsWith("/history")
@@ -253,7 +264,7 @@ function App() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("glmAdminSession");
+    if (loadSavedSession()?.token === session?.token) localStorage.removeItem("glmAdminSession");
     setSessionMessage("");
     setIsMobileMenuOpen(false);
 
@@ -394,15 +405,9 @@ function App() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald-950 text-sm font-bold text-white sm:h-auto sm:w-auto sm:px-4 sm:py-2 sm:font-semibold">
-              <span className="sm:hidden">
-                {session.user.role?.slice(0, 1).toUpperCase()}
-              </span>
-
-              <span className="hidden capitalize sm:inline">
-                {session.user.role}
-              </span>
-            </span>
+            <NavLink to="/profile" aria-label="View my profile" title="My profile" className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald-950 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+              {session.user.role?.slice(0, 1).toUpperCase()}
+            </NavLink>
 
             <button
               aria-label="Sign out"
@@ -565,6 +570,8 @@ function App() {
                 path="/categories/:categoryId"
                 element={<CategoryEditPage token={session.token} />}
               />
+
+              <Route path="/profile" element={<StaffProfilePage user={session.user} token={session.token} />} />
 
               <Route path="/staff" element={session.user.role === "admin" ? <StaffManagementPage token={session.token} /> : <Navigate replace to="/" />} />
 

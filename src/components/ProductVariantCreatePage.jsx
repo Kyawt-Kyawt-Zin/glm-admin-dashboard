@@ -154,7 +154,7 @@ export default function ProductVariantCreatePage({ token }) {
             className="mb-2 block text-sm font-semibold text-slate-700"
             htmlFor="productId"
           >
-            Product
+            Product <span className="text-red-600">(Required)</span>
           </label>
 
           {preselectedProductId && (
@@ -205,8 +205,8 @@ export default function ProductVariantCreatePage({ token }) {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="color"
             >
-              Colour
-            </label>
+              Colour <span className="text-red-600">(Required)</span>
+          </label>
 
             <input
               className="w-full rounded-xl border border-stone-300 px-4 py-3 text-slate-800 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
@@ -227,8 +227,8 @@ export default function ProductVariantCreatePage({ token }) {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="size"
             >
-              Size
-            </label>
+              Size <span className="text-red-600">(Required)</span>
+          </label>
 
             <input
               className="w-full rounded-xl border border-stone-300 px-4 py-3 text-slate-800 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
@@ -251,8 +251,8 @@ export default function ProductVariantCreatePage({ token }) {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="sku"
             >
-              SKU
-            </label>
+              SKU <span className="text-red-600">(Required)</span>
+          </label>
 
             <input
               className="w-full rounded-xl border border-stone-300 px-4 py-3 text-slate-800 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
@@ -273,8 +273,8 @@ export default function ProductVariantCreatePage({ token }) {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="price"
             >
-              Price (AED)
-            </label>
+              Price (AED) <span className="text-red-600">(Required)</span>
+          </label>
 
             <input
               className="w-full rounded-xl border border-stone-300 px-4 py-3 text-slate-800 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
@@ -337,8 +337,8 @@ export default function ProductVariantCreatePage({ token }) {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="stockQuantity"
             >
-              Stock quantity
-            </label>
+              Stock quantity <span className="text-red-600">(Required)</span>
+          </label>
 
             <input
               className="w-full rounded-xl border border-stone-300 px-4 py-3 text-slate-800 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
@@ -365,8 +365,8 @@ export default function ProductVariantCreatePage({ token }) {
                 className="mb-2 block text-sm font-semibold text-amber-950"
                 htmlFor="preorderLeadDays"
               >
-                Preorder lead time (1–45 days)
-              </label>
+                Preorder lead time (1–45 days) <span className="text-red-600">(Required)</span>
+          </label>
 
               <input
                 className="w-full rounded-xl border border-amber-200 bg-white px-4 py-3 text-slate-800 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-100"

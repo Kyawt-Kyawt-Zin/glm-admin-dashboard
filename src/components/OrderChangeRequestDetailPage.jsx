@@ -373,7 +373,7 @@ export default function OrderChangeRequestDetailPage({
               >
                 Staff note{" "}
                 {decision === "rejected" ? (
-                  <span className="text-rose-600">*</span>
+                  <span className="text-rose-600">(Required)</span>
                 ) : (
                   <span className="font-normal text-slate-500">(optional)</span>
                 )}

@@ -273,7 +273,7 @@ export default function SettingsPage({ token }) {
 
               <div className="mt-5 grid gap-4 md:grid-cols-2">
                 <label className="text-sm font-semibold text-slate-700">
-                  Account label <span className="text-rose-600">*</span>
+                  Account label <span className="text-rose-600">(Required)</span>
                   <input
                     className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 font-normal outline-none focus:border-emerald-600"
                     maxLength={100}
@@ -286,7 +286,7 @@ export default function SettingsPage({ token }) {
                 </label>
 
                 <label className="text-sm font-semibold text-slate-700">
-                  Bank name <span className="text-rose-600">*</span>
+                  Bank name <span className="text-rose-600">(Required)</span>
                   <input
                     className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 font-normal outline-none focus:border-emerald-600"
                     maxLength={100}
@@ -299,7 +299,7 @@ export default function SettingsPage({ token }) {
                 </label>
 
                 <label className="text-sm font-semibold text-slate-700">
-                  Account holder <span className="text-rose-600">*</span>
+                  Account holder <span className="text-rose-600">(Required)</span>
                   <input
                     className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 font-normal outline-none focus:border-emerald-600"
                     maxLength={150}
@@ -311,7 +311,7 @@ export default function SettingsPage({ token }) {
                 </label>
 
                 <label className="text-sm font-semibold text-slate-700">
-                  Account number <span className="text-rose-600">*</span>
+                  Account number <span className="text-rose-600">(Required)</span>
                   <input
                     className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 font-normal outline-none focus:border-emerald-600"
                     maxLength={80}

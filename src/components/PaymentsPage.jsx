@@ -374,7 +374,7 @@ export default function PaymentsPage({ token, onPaymentTasksChanged }) {
               className="mb-2 block text-sm font-medium text-slate-700"
               htmlFor="refundReference"
             >
-              Refund transfer reference <span className="text-red-600">*</span>
+              Refund transfer reference <span className="text-red-600">(Required)</span>
             </label>
 
             <input

@@ -79,7 +79,7 @@ const getNextStatus = (order) => {
   if (order.status === "processing") {
     return order.delivery_method === "pickup"
       ? "ready_for_pickup"
-      : "ready_for_delivery";
+      : "out_for_delivery";
   }
 
   return nextStatusByCurrentStatus[order.status] || null;
@@ -93,7 +93,6 @@ const getCorrectionOptions = (order) => {
           "pending",
           "confirmed",
           "processing",
-          "ready_for_delivery",
           "out_for_delivery",
         ];
 

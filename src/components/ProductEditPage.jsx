@@ -422,7 +422,7 @@ export default function ProductEditPage({ token }) {
             Description
           </label>
           <textarea
-            className="mt-2 min-h-28 w-full resize-y rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:border-emerald-600"
+            className="mt-2 block min-h-28 w-full max-w-3xl resize-y rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:border-emerald-600"
             id="productDescription"
             maxLength={1000}
             onChange={(event) =>

@@ -320,7 +320,7 @@ export default function FeedbackDetailPage({ token }) {
             >
               Staff note{" "}
               {["resolved", "closed"].includes(status) && (
-                <span className="text-red-600">*</span>
+                <span className="text-red-600">(Required)</span>
               )}
             </label>
 

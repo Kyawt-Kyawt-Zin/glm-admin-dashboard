@@ -174,7 +174,7 @@ export default function ProductImageUploadPage({ token }) {
             className="mb-2 block text-sm font-semibold text-slate-700"
             htmlFor="productId"
           >
-            Product
+            Product <span className="text-red-600">(Required)</span>
           </label>
 
           <div className="relative">
@@ -252,7 +252,7 @@ export default function ProductImageUploadPage({ token }) {
             className="mb-2 block text-sm font-semibold text-slate-700"
             htmlFor="image"
           >
-            Image file
+            Image file <span className="text-red-600">(Required)</span>
           </label>
 
           <input
@@ -273,7 +273,7 @@ export default function ProductImageUploadPage({ token }) {
             className="mb-2 block text-sm font-semibold text-slate-700"
             htmlFor="altText"
           >
-            Image description
+            Image description <span className="text-red-600">(Required)</span>
           </label>
 
           <input

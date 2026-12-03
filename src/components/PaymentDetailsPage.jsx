@@ -421,7 +421,7 @@ function PaymentDetailsPage({ token, onPaymentTasksChanged }) {
                 htmlFor="transactionReference"
               >
                 Verified bank transaction reference{" "}
-                <span className="text-rose-600">*</span>
+                <span className="text-rose-600">(Required)</span>
               </label>
 
               <input
